@@ -1,0 +1,32 @@
+<div class="card shadow hover:shadow-lg transition-all duration-300 border border-white rounded-lg overflow-hidden flex flex-col "
+     [ngClass]="{'border-primary': product.featured}">
+
+  <div class="w-full h-64 overflow-hidden rounded-t-lg group">
+    <img [src]="product.image" [alt]="product.name"
+         class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105">
+  </div>
+
+  <div class="card-body text-center p-4 flex flex-col flex-1">
+    <h5 class="card-title text-lg font-bold">{{ product.name | uppercase }}</h5>
+    <p class="text-gray-500 mb-2">{{ product.category }}</p>
+
+    <p [ngStyle]="{'color': product.featured ? 'green' : 'white'}" class="font-semibold text-lg mb-4">
+      {{ discountedPrice | currency:currency }}
+    </p>
+
+<div class="mt-auto">
+  <button
+    class="relative inline-block mt-1 px-4 py-2 text-white font-semibold overflow-hidden group bg-black rounded-md"
+    (click)="onBuy()"
+  >
+    Buy Now
+
+    <span
+      class="absolute left-0 bottom-0 h-[2px] w-0 bg-white transition-all duration-300 ease-in-out group-hover:w-full"
+      aria-hidden="true"
+    ></span>
+  </button>
+</div>
+
+  </div>
+</div>

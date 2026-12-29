@@ -1,0 +1,71 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black z-50">
+  <i class="fa-brands fa-apple text-6xl text-white animate-spin-slow"></i>
+</div>
+
+<div *ngIf="!loading" class="bg-black text-white min-h-screen"> <!-- black background -->
+  <app-navbar></app-navbar>
+
+<section class="relative w-full h-screen overflow-hidden">
+  <video autoplay muted loop playsinline class="absolute top-20 left-0 w-full h-full object-cover">
+    <source src="diwali.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+
+  <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 text-center text-slate-500 px-6">
+    <h2 class="text-4xl md:text-5xl font-bold mb-2">Gifts Full of Offer</h2>
+    <p class="text-lg md:text-xl">Enjoy ₹10,000 instant cashback on your favourite products</p>
+  </div>
+</section>
+
+
+  <section class="flex justify-center gap-4 my-8">
+    <button *ngFor="let cat of categories"
+            class="btn px-4 py-2 rounded-md border font-semibold transition-all duration-300"
+            [ngClass]="selectedCategory === cat ? 'btn-dark' : 'btn-outline-dark'"
+            (click)="selectedCategory = cat">
+      {{ cat }}
+    </button>
+  </section>
+
+  <section class="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-7">
+    <app-card *ngFor="let item of filteredProducts" [product]="item"></app-card>
+  </section>
+
+ <footer class="bg-slate-100  text-gray-800 py-12 border-t border-gray-300">
+  <div
+    #footerLinks
+    class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-8"
+  >
+    <div class="flex flex-col space-y-2">
+      <h4 class="text-black font-semibold">Apple</h4>
+      <a href="#" class="hover:text-blue-600 transition">Mac</a>
+      <a href="#" class="hover:text-blue-600 transition">iPad</a>
+      <a href="#" class="hover:text-blue-600 transition">iPhone</a>
+      <a href="#" class="hover:text-blue-600 transition">Watch</a>
+    </div>
+
+    <div class="flex flex-col space-y-2">
+      <h4 class="text-black font-semibold">Shop & Learn</h4>
+      <a href="#" class="hover:text-blue-600 transition">Store</a>
+      <a href="#" class="hover:text-blue-600 transition">AirPods</a>
+      <a href="#" class="hover:text-blue-600 transition">TV & Home</a>
+      <a href="#" class="hover:text-blue-600 transition">Entertainment</a>
+    </div>
+
+    <div class="flex flex-col space-y-2">
+      <h4 class="text-black font-semibold">Support</h4>
+      <a href="#" class="hover:text-blue-600 transition">Help Center</a>
+      <a href="#" class="hover:text-blue-600 transition">Warranty</a>
+      <a href="#" class="hover:text-blue-600 transition">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-500 text-sm mt-10 pt-12">
+    <a appRouter="/flower" class="hover:text-blue-600 transition">
+      &copy; 2025 Apple Inc. All rights reserved.
+    </a>
+  </div>
+</footer>
+
+</div>
